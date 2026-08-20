@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Waseem & Lana · Wedding Invitation</title>
+<meta name="description" content="Wedding invitation of Waseem & Lana — November 21, 2026, Kaya Hotel, Amman, Jordan" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --cream:#FCFBF7; --gold:#8C6D2E; --gold-light:#C9A24B; --champ:#F2E6D0; --ink:#1A1A1A; --deep:#3D2C10;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--cream); color:var(--ink);
+    font-family:'Cormorant Garamond',serif; overflow-x:hidden;
+  }
+  [dir="rtl"] body, [dir="rtl"]{ font-family:'Amiri',serif; }
+  .font-name{ font-family:'Playfair Display',serif; }
+  [dir="rtl"] .font-name{ font-family:'Aref Ruqaa',serif; }
+
+  /* ===== Door overlay ===== */
+  #door-overlay{
+    position:fixed; inset:0; z-index:50; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; overflow:hidden;
+    background:radial-gradient(ellipse at center, var(--cream) 0%, var(--champ) 65%, #E8D9B8 100%);
+    transition:opacity .5s ease;
+  }
+  #door-overlay.hide{ opacity:0; pointer-events:none; }
+  .glow{ position:absolute; width:85vw; height:85vw; max-width:720px; max-height:720px;
+    background:radial-gradient(circle, rgba(201,162,75,.32), transparent 70%); }
+  .door-wrap{ perspective:1500px; }
+  .door-assembly{ position:relative; display:flex; flex-direction:column; align-items:center; cursor:pointer; transition:transform .2s; }
+  .door-assembly:hover{ transform:scale(1.015); }
+  .transom{
+    position:relative; display:flex; align-items:center; justify-content:center; overflow:hidden;
+    width:clamp(260px,54vw,400px); height:clamp(90px,18vw,140px); margin-bottom:-1px;
+    border-radius:50% 50% 0 0; background:linear-gradient(180deg,var(--gold-light),var(--gold)); padding:8px;
+    box-shadow:0 -10px 30px rgba(74,53,20,.3);
+  }
+  .transom-inner{
+    width:100%; height:100%; display:flex; align-items:center; justify-content:center;
+    border-radius:50% 50% 0 0; background:linear-gradient(160deg,#5A4218,#3D2C10);
+    box-shadow:inset 0 0 20px rgba(0,0,0,.4); position:relative;
+  }
+  .grill-v{ position:absolute; inset:0; opacity:.25;
+    background:repeating-linear-gradient(90deg,transparent 0 18px,var(--gold-light) 18px 19px); }
+  .grill-h{ position:absolute; inset:0; opacity:.2;
+    background:repeating-linear-gradient(0deg,transparent 0 22px,var(--gold-light) 22px 23px); }
+  .transom .wl{ position:relative; color:#E8D9B8; font-size:clamp(1.3rem,4vw,2rem); font-style:italic; text-shadow:0 2px 6px rgba(0,0,0,.5); }
+  .doors{ position:relative; display:flex; width:clamp(260px,54vw,400px); height:clamp(380px,72vh,560px); }
+  .doors::before{ content:""; position:absolute; inset:0; pointer-events:none;
+    border:8px solid; border-image:linear-gradient(135deg,var(--gold-light),var(--gold)) 1;
+    box-shadow:0 30px 60px rgba(74,53,20,.45); }
+  .leaf{ position:relative; width:50%; height:100%; overflow:hidden; }
+  .leaf.left{ transform-origin:left center; background:linear-gradient(135deg,var(--gold) 0%,#6B4F1E 60%,#5A4218 100%); box-shadow:inset -2px 0 6px rgba(0,0,0,.4); }
+  .leaf.right{ transform-origin:right center; background:linear-gradient(225deg,var(--gold) 0%,#6B4F1E 60%,#5A4218 100%); box-shadow:inset 2px 0 6px rgba(0,0,0,.4); }
+  .leaf-content{ width:100%; height:100%; padding:8px; display:flex; flex-direction:column; gap:8px; }
+  .panel{ position:relative; display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--gold-light); border-radius:4px;
+    box-shadow:inset 0 0 0 3px #5A4218, inset 0 0 14px rgba(0,0,0,.4), inset 0 2px 4px rgba(242,230,208,.15);
+    background:linear-gradient(135deg,#5A4218,#3D2C10); }
+  .panel.arch{ height:34%; border-radius:14px 14px 4px 4px; }
+  .panel.flex{ flex:1; }
+  .panel span.orn{ color:var(--gold-light); opacity:.85; }
+  .corner{ position:absolute; color:var(--gold-light); font-size:.7rem; opacity:.7; }
+  .knob{ position:absolute; top:50%; width:12px; height:12px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,var(--champ),var(--gold)); box-shadow:0 1px 3px rgba(0,0,0,.4); transform:translateY(-50%); }
+  .leaf.left .knob{ right:8px; } .leaf.right .knob{ left:8px; }
+  .door-hint{ margin-top:2.5rem; color:var(--gold); text-transform:uppercase;
+    font-size:clamp(.7rem,2.4vw,.9rem); letter-spacing:.3em; animation:pulse 2s infinite; }
+  [dir="rtl"] .door-hint{ letter-spacing:.05em; font-family:'Amiri',serif; }
+  @keyframes pulse{ 0%,100%{opacity:.5} 50%{opacity:1} }
+
+  .door-open .leaf.left{ animation:swingL 1.4s cubic-bezier(.7,0,.3,1) forwards; }
+  .door-open .leaf.right{ animation:swingR 1.4s cubic-bezier(.7,0,.3,1) forwards; }
+  @keyframes swingL{ to{ transform:rotateY(-108deg); } }
+  @keyframes swingR{ to{ transform:rotateY(108deg); } }
+
+  .bird{ position:absolute; top:50%; left:50%; z-index:30; pointer-events:none; }
+  .bird svg{ display:block; }
+  .bird-flap{ animation:flap .26s infinite; transform-origin:center; }
+  @keyframes flap{ 0%,100%{ transform:scaleY(1); } 50%{ transform:scaleY(.35); } }
+
+  /* ===== App ===== */
+  #app{ display:none; position:relative; min-height:100vh; }
+  #app.show{ display:block; animation:fadeIn 1.2s ease .3s both; }
+  @keyframes fadeIn{ from{opacity:0} to{opacity:1} }
+
+  .bg-texture{ position:fixed; inset:0; opacity:.22; pointer-events:none; z-index:0;
+    background:radial-gradient(ellipse at top, rgba(201,162,75,.15), transparent 60%),
+               repeating-linear-gradient(45deg, transparent 0 2px, rgba(140,109,46,.03) 2px 4px); }
+
+  .lang-btn{ position:fixed; top:20px; right:20px; z-index:40; display:flex; align-items:center; gap:8px;
+    padding:8px 16px; border-radius:999px; background:rgba(252,251,247,.85); border:1px solid var(--gold);
+    color:var(--gold); font-weight:600; letter-spacing:.05em; cursor:pointer; backdrop-filter:blur(8px);
+    box-shadow:0 4px 14px rgba(140,109,46,.15); transition:transform .2s; }
+  .lang-btn:hover{ transform:scale(1.05); }
+  .music-btn{ position:fixed; bottom:20px; left:20px; z-index:40; width:44px; height:44px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center; background:rgba(252,251,247,.85);
+    border:1px solid var(--gold); color:var(--gold); cursor:pointer; backdrop-filter:blur(8px);
+    box-shadow:0 4px 14px rgba(140,109,46,.15); transition:transform .2s; }
+  .music-btn:hover{ transform:scale(1.1); }
+
+  section{ position:relative; z-index:1; padding:5rem 1.5rem; text-align:center; }
+  .hero{ min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .badge{ padding:6px 16px; border-radius:999px; border:1px solid var(--gold); color:var(--gold);
+    text-transform:uppercase; letter-spacing:.3em; font-size:clamp(.6rem,2vw,.75rem); margin-bottom:1.5rem; }
+  .monogram{ margin-bottom:1.5rem; display:flex; align-items:center; justify-content:center; border-radius:50%;
+    width:clamp(64px,16vw,88px); height:clamp(64px,16vw,88px); border:1px solid var(--gold);
+    box-shadow:0 0 22px rgba(140,109,46,.18); color:var(--gold); font-style:italic;
+    font-size:clamp(1.1rem,3.5vw,1.5rem); }
+  .eyebrow{ text-transform:uppercase; letter-spacing:.3em; color:var(--gold); font-size:clamp(.7rem,2.2vw,.9rem); margin-bottom:.75rem; }
+  .sub{ color:var(--ink); font-size:clamp(1rem,3.5vw,1.3rem); font-style:italic; }
+  .names{ margin:1.5rem 0; font-size:clamp(3rem,13vw,7rem); line-height:1; font-weight:600; }
+  .names .g{ color:var(--gold); font-style:italic; }
+  .names .amp{ color:var(--ink); font-weight:300; margin:0 .3em; font-size:.6em; }
+  .names .b{ color:var(--ink); font-style:italic; }
+  .families{ text-transform:uppercase; color:var(--ink); font-size:clamp(.75rem,2.5vw,1rem); letter-spacing:.25em; }
+  .poem{ max-width:28rem; margin:0 auto; color:var(--gold); font-style:italic;
+    font-size:clamp(1rem,3.2vw,1.25rem); line-height:1.6; }
+  .date-line{ margin-top:2rem; color:var(--gold); font-size:clamp(1rem,3.5vw,1.4rem); letter-spacing:.05em; }
+  .year-line{ margin-top:.25rem; color:var(--gold); font-style:italic; font-size:clamp(.9rem,3vw,1.1rem); }
+  .venue-line{ margin-top:1.25rem; color:var(--ink); font-size:clamp(.85rem,2.8vw,1rem); display:flex; align-items:center; gap:8px; justify-content:center; }
+  .venue-line .dot{ color:var(--gold); }
+  .scroll-hint{ position:absolute; bottom:2rem; color:var(--gold); text-transform:uppercase;
+    font-size:.7rem; letter-spacing:.2em; animation:bob 1.6s infinite; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(6px); } }
+
+  .section-title{ color:var(--gold); font-style:italic; font-size:clamp(1.5rem,5vw,2.4rem); margin-bottom:.5rem; }
+  .divider{ display:flex; align-items:center; justify-content:center; margin:1.5rem 0; }
+  .divider .line{ height:1px; width:64px; }
+  .divider .l{ background:linear-gradient(90deg,transparent,var(--gold)); }
+  .divider .r{ background:linear-gradient(90deg,var(--gold),transparent); }
+  .divider .star{ margin:0 12px; color:var(--gold); font-size:1.1rem; }
+
+  .countdown{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:1rem; }
+  .cd-unit{ display:flex; flex-direction:column; align-items:center; }
+  .cd-circle{ display:flex; align-items:center; justify-content:center; border-radius:50%;
+    width:clamp(72px,18vw,110px); height:clamp(72px,18vw,110px); border:1px solid var(--gold);
+    background:radial-gradient(circle at 35% 30%,var(--cream),var(--champ));
+    box-shadow:0 8px 24px rgba(140,109,46,.18), inset 0 0 12px rgba(140,109,46,.08);
+    color:var(--gold); font-size:clamp(1.6rem,6vw,2.4rem); font-weight:600; }
+  .cd-label{ margin-top:.75rem; text-transform:uppercase; letter-spacing:.2em; color:var(--gold); font-size:clamp(.65rem,2.2vw,.85rem); }
+
+  .letter{ max-width:42rem; margin:0 auto; padding:clamp(2rem,5vw,3.5rem); border:1px solid var(--champ);
+    background:rgba(252,251,247,.6); box-shadow:0 20px 60px rgba(140,109,46,.12); backdrop-filter:blur(4px); text-align:left; }
+  [dir="rtl"] .letter{ text-align:right; }
+  .letter-head{ display:flex; align-items:center; justify-content:center; margin-bottom:1.5rem; }
+  .letter-head .line{ height:1px; width:80px; background:var(--gold); }
+  .letter-head .icon{ margin:0 12px; color:var(--gold); }
+  .letter p{ font-size:1.15rem; line-height:1.9; }
+  .letter .greeting{ font-style:italic; margin-bottom:1rem; }
+  .letter .sign{ margin-top:2rem; text-align:right; color:var(--gold); font-style:italic; font-size:1.1rem; }
+  [dir="rtl"] .letter .sign{ text-align:left; }
+  .letter .sign-names{ color:var(--gold); font-size:1.5rem; font-weight:600; font-style:italic; }
+
+  .timeline{ max-width:28rem; margin:2.5rem auto 0; position:relative; text-align:left; }
+  [dir="rtl"] .timeline{ text-align:right; }
+  .timeline .rail{ position:absolute; top:0; bottom:0; width:1px; background:var(--gold); }
+  [dir="ltr"] .timeline .rail{ left:8px; } [dir="rtl"] .timeline .rail{ right:8px; }
+  .tl-item{ position:relative; margin-bottom:2.5rem; }
+  [dir="ltr"] .tl-item{ padding-left:2.5rem; } [dir="rtl"] .tl-item{ padding-right:2.5rem; }
+  .tl-dot{ position:absolute; top:4px; width:16px; height:16px; border-radius:50%; background:var(--gold);
+    box-shadow:0 0 0 4px var(--cream), 0 0 0 5px var(--gold); }
+  [dir="ltr"] .tl-dot{ left:2px; } [dir="rtl"] .tl-dot{ right:2px; }
+  .tl-time{ color:var(--gold); font-size:1.6rem; font-weight:600; font-style:italic; }
+  .tl-label{ color:var(--ink); font-size:1.15rem; }
+
+  .note{ max-width:36rem; margin:0 auto; padding:clamp(2rem,5vw,2.5rem); text-align:center;
+    border:1px solid var(--gold); background:linear-gradient(135deg,rgba(242,230,208,.6),rgba(232,217,184,.4));
+    box-shadow:inset 0 0 30px rgba(140,109,46,.08); }
+  .note .title{ text-transform:uppercase; letter-spacing:.3em; color:var(--gold); font-size:.8rem; margin-bottom:.75rem; }
+  .note .body{ font-style:italic; line-height:1.8; font-size:1.2rem; }
+
+  .venue-name{ color:var(--ink); font-size:1.4rem; font-style:italic; }
+  .venue-city{ color:var(--gold); font-size:1.1rem; }
+  .map-wrap{ max-width:48rem; margin:2rem auto 0; border:1px solid var(--gold); border-radius:8px; overflow:hidden;
+    box-shadow:0 20px 50px rgba(140,109,46,.18); }
+  .map-wrap iframe{ width:100%; height:360px; border:0; filter:grayscale(1) sepia(.4) hue-rotate(5deg) contrast(.95); }
+  .map-link{ display:inline-block; margin-top:1.5rem; padding:10px 24px; border-radius:999px;
+    border:1px solid var(--gold); color:var(--gold); text-decoration:none; font-weight:600; letter-spacing:.05em; transition:transform .2s; }
+  .map-link:hover{ transform:scale(1.05); }
+
+  .gb-form{ max-width:42rem; margin:0 auto; padding:1.5rem; border:1px solid var(--champ); border-radius:16px;
+    background:rgba(252,251,247,.7); backdrop-filter:blur(6px); text-align:left; }
+  [dir="rtl"] .gb-form{ text-align:right; }
+  .gb-form input, .gb-form textarea{ width:100%; background:transparent; border:none; border-bottom:1px solid var(--champ);
+    padding:.5rem .25rem; color:var(--ink); font-family:inherit; font-size:1.05rem; outline:none; }
+  .gb-form textarea{ border:1px solid var(--champ); border-radius:8px; padding:.5rem .75rem; resize:vertical; margin-top:1rem; }
+  .gb-submit{ display:flex; align-items:center; gap:8px; margin:1.25rem auto 0; padding:10px 24px; border-radius:999px;
+    border:none; cursor:pointer; color:var(--cream); font-weight:600; letter-spacing:.1em; font-family:inherit;
+    background:linear-gradient(135deg,var(--gold-light),var(--gold)); box-shadow:0 6px 18px rgba(140,109,46,.3); transition:transform .2s; }
+  .gb-submit:hover{ transform:scale(1.05); }
+  .gb-count{ text-align:center; color:var(--gold); font-size:.95rem; margin-top:2rem; }
+  .gb-empty{ text-align:center; color:var(--gold); font-style:italic; }
+  .gb-item{ padding:1rem; margin-top:1rem; border:1px solid var(--champ); border-radius:12px; background:rgba(242,230,208,.4); text-align:left; }
+  [dir="rtl"] .gb-item{ text-align:right; }
+  .gb-item .n{ color:var(--gold); font-weight:600; font-size:1.05rem; }
+  .gb-item .m{ color:var(--ink); font-size:1rem; line-height:1.6; margin-top:.25rem; }
+  .gb-toast{ position:fixed; bottom:30px; left:50%; transform:translateX(-50%); z-index:60;
+    background:var(--deep); color:var(--champ); padding:12px 24px; border-radius:999px; font-size:.95rem;
+    box-shadow:0 8px 24px rgba(0,0,0,.3); opacity:0; transition:opacity .3s; }
+  .gb-toast.show{ opacity:1; }
+
+  footer{ padding:3rem 1.5rem; text-align:center; }
+  footer .foot{ color:var(--gold); font-style:italic; font-size:.95rem; }
+  footer .wl{ color:var(--gold); font-size:1.4rem; font-weight:600; font-style:italic; margin-top:.25rem; }
+
+  .reveal{ opacity:0; transform:translateY(20px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+</style>
+</head>
+<body>
+
+<!-- ===== DOOR OVERLAY ===== -->
+<div id="door-overlay">
+  <div class="glow"></div>
+  <div id="birds"></div>
+  <div class="door-wrap">
+    <div class="door-assembly" id="doorAssembly">
+      <div class="transom">
+        <div class="transom-inner">
+          <div class="grill-v"></div>
+          <div class="grill-h"></div>
+          <span class="wl font-name">W&L</span>
+        </div>
+      </div>
+      <div class="doors" id="doors">
+        <div class="leaf left">
+          <div class="leaf-content">
+            <div class="panel arch"><span class="orn" style="font-size:1.6rem">❦</span></div>
+            <div class="panel flex"><span class="orn" style="font-size:1.3rem;color:#E8D9B8">✦</span></div>
+            <div class="panel flex"><span class="orn" style="font-size:1.5rem">⸙</span></div>
+          </div>
+          <div class="knob"></div>
+        </div>
+        <div class="leaf right">
+          <div class="leaf-content">
+            <div class="panel arch"><span class="orn" style="font-size:1.6rem">❦</span></div>
+            <div class="panel flex"><span class="orn" style="font-size:1.3rem;color:#E8D9B8">✦</span></div>
+            <div class="panel flex"><span class="orn" style="font-size:1.5rem">⸙</span></div>
+          </div>
+          <div class="knob"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="door-hint" id="doorHint">Press to open</p>
+</div>
+
+<!-- ===== APP ===== -->
+<div id="app">
+  <div class="bg-texture"></div>
+  <audio id="music" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8f1b5d5d6f.mp3" loop preload="auto"></audio>
+
+  <button class="lang-btn" id="langBtn">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+    <span id="langLabel">العربية</span>
+  </button>
+  <button class="music-btn" id="musicBtn" title="Mute/Unmute">
+    <svg id="iconUnmute" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/></svg>
+    <svg id="iconMute" style="display:none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+  </button>
+
+  <section class="hero">
+    <span class="badge" data-i="saveDate">Save the Date</span>
+    <div class="monogram font-name">W&L</div>
+    <p class="eyebrow" data-i="inviteLine">Together with their families</p>
+    <p class="sub" data-i="inviteLine2">request the honour of your presence at the wedding of</p>
+    <h1 class="names font-name">
+      <span class="g" id="groom">Waseem</span><span class="amp" id="amp">&</span><span class="b" id="bride">Lana</span>
+    </h1>
+    <p class="families" data-i="familiesLine">The Sayara & Qunes Families</p>
+    <p class="poem" data-i="heroPoem">Two souls, one heart — an endless story begins</p>
+    <p class="date-line" data-i="dateLine">Saturday, the Twenty-First of November</p>
+    <p class="year-line" data-i="yearLine">Two Thousand Twenty-Six</p>
+    <p class="venue-line"><span class="dot">✦</span> <span data-i="heroVenue">Kaya Hotel · Amman, Jordan</span> <span class="dot">✦</span></p>
+    <div class="scroll-hint"><span data-i="scrollHint">Scroll to explore</span><br>↓</div>
+  </section>
+
+  <section>
+    <h2 class="section-title reveal" data-i="countdownTitle">Counting down to forever</h2>
+    <div class="countdown reveal" id="countdown"></div>
+  </section>
+
+  <section>
+    <div class="letter reveal">
+      <div class="letter-head"><div class="line"></div><span class="icon">✉</span><div class="line"></div></div>
+      <p class="greeting" data-i="letterGreeting">Dear cherished guest,</p>
+      <p data-i="letterBody">It is with hearts full of joy that we invite you to share in the celebration of our union. Your presence would grace our day and become a treasured memory in the story of our lives together.</p>
+      <div class="sign">
+        <p data-i="letterSign">With love and gratitude,</p>
+        <p class="sign-names font-name" data-i="signNames">Waseem & Lana</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title reveal" data-i="detailsTitle">The Celebration</h2>
+    <div class="divider"><div class="line l"></div><span class="star">✦</span><div class="line r"></div></div>
+    <div class="timeline reveal" id="timeline">
+      <div class="rail"></div>
+      <div class="tl-item"><div class="tl-dot"></div><p class="tl-time" data-i="zaffehTime">6:30 PM</p><p class="tl-label" data-i="zaffeh">The Zaffeh</p></div>
+      <div class="tl-item"><div class="tl-dot"></div><p class="tl-time" data-i="ceremonyTime">7:00 PM</p><p class="tl-label" data-i="ceremony">The Ceremony</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="note reveal">
+      <p class="title" data-i="noteTitle">A Kind Request</p>
+      <p class="body" data-i="noteBody">To preserve the intimacy and privacy of our celebration, filming and photography are strictly forbidden in the women's hall. We thank you for your understanding.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title reveal" data-i="locationTitle">The Venue</h2>
+    <div class="divider"><div class="line l"></div><span class="star">✦</span><div class="line r"></div></div>
+    <p class="venue-name" data-i="locationName">Kaya Hotel</p>
+    <p class="venue-city" data-i="locationCity">Amman, Jordan</p>
+    <div class="map-wrap reveal">
+      <iframe src="https://www.google.com/maps?q=Kaya+Hotel+Amman+Jordan&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <a class="map-link" href="https://www.google.com/maps?q=Kaya+Hotel+Amman+Jordan" target="_blank" rel="noopener" data-i="viewMap">Open in Google Maps</a>
+  </section>
+
+  <section>
+    <h2 class="section-title reveal" data-i="guestbookTitle">The Guestbook</h2>
+    <p class="sub reveal" data-i="guestbookSubtitle" style="margin-bottom:2.5rem">Leave a wish for the couple</p>
+    <form class="gb-form reveal" id="gbForm">
+      <input type="text" id="gbName" data-i-ph="yourName" placeholder="Your name" />
+      <textarea id="gbMsg" rows="3" data-i-ph="yourMessage" placeholder="Your message"></textarea>
+      <button type="submit" class="gb-submit">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        <span data-i="send">Seal & Send</span>
+      </button>
+    </form>
+    <p class="gb-count" id="gbCount"></p>
+    <div id="gbList"></div>
+  </section>
+
+  <footer>
+    <div class="divider"><div class="line l"></div><span class="star">✦</span><div class="line r"></div></div>
+    <p class="foot" data-i="footer">Made with love for our special day</p>
+    <p class="wl font-name" data-i="signNames">Waseem & Lana</p>
+  </footer>
+
+  <div class="gb-toast" id="toast"></div>
+</div>
+
+<script>
+const T = {
+  en:{
+    dir:"ltr", sealHint:"Press to open",
+    inviteLine:"Together with their families", inviteLine2:"request the honour of your presence at the wedding of",
+    groom:"Waseem", bride:"Lana", amp:"&",
+    saveDate:"Save the Date", heroPoem:"Two souls, one heart — an endless story begins",
+    heroVenue:"Kaya Hotel · Amman, Jordan", familiesLine:"The Sayara & Qunes Families",
+    scrollHint:"Scroll to explore",
+    dateLine:"Saturday, the Twenty-First of November", yearLine:"Two Thousand Twenty-Six",
+    countdownTitle:"Counting down to forever", days:"Days", hours:"Hours", minutes:"Minutes", seconds:"Seconds",
+    letterGreeting:"Dear cherished guest,",
+    letterBody:"It is with hearts full of joy that we invite you to share in the celebration of our union. Your presence would grace our day and become a treasured memory in the story of our lives together.",
+    letterSign:"With love and gratitude,", signNames:"Waseem & Lana",
+    detailsTitle:"The Celebration", zaffeh:"The Zaffeh", zaffehTime:"6:30 PM", ceremony:"The Ceremony", ceremonyTime:"7:00 PM",
+    locationTitle:"The Venue", locationName:"Kaya Hotel", locationCity:"Amman, Jordan", viewMap:"Open in Google Maps",
+    noteTitle:"A Kind Request",
+    noteBody:"To preserve the intimacy and privacy of our celebration, filming and photography are strictly forbidden in the women's hall. We thank you for your understanding.",
+    guestbookTitle:"The Guestbook", guestbookSubtitle:"Leave a wish for the couple",
+    yourName:"Your name", yourMessage:"Your message", send:"Seal & Send",
+    thanks:"Thank you for your wish", wishes:"wishes", noWishes:"Be the first to leave a wish",
+    nameRequired:"Please enter your name", messageRequired:"Please write a message",
+    langLabel:"العربية", footer:"Made with love for our special day"
+  },
+  ar:{
+    dir:"rtl", sealHint:"اضغط للفتح",
+    inviteLine:"بصحبة عائلتينا", inviteLine2:"يسعدنا تشريفكم لحضور حفل زواج",
+    groom:"وسيم", bride:"لانا", amp:"و",
+    saveDate:"احفظ التاريخ", heroPoem:"روحانِ وقلبٌ واحد — تبدأ حكايةٌ لا تنتهي",
+    heroVenue:"فندق كايا · عمّان، الأردن", familiesLine:"عائلتا سياعرة وقنيص",
+    scrollHint:"مرّر للاستكشاف",
+    dateLine:"السبت، الحادي والعشرون من تشرين الثاني", yearLine:"ألفان وستة وعشرون",
+    countdownTitle:"العدّ تنازلياً إلى الأبد", days:"يوم", hours:"ساعة", minutes:"دقيقة", seconds:"ثانية",
+    letterGreeting:"ضيفنا العزيز،",
+    letterBody:"بقلوب مليئة بالفرح، يسعدنا دعوتكم لمشاركتنا الاحتفال باتحادنا. حضوركم سيُكمل فرحتنا ويبقى ذكرى ثمينة في قصة حياتنا معاً.",
+    letterSign:"بكل حب وامتنان،", signNames:"وسيم و لانا",
+    detailsTitle:"الاحتفال", zaffeh:"الزفة", zaffehTime:"6:30 مساءً", ceremony:"الحفل", ceremonyTime:"7:00 مساءً",
+    locationTitle:"مكان الاحتفال", locationName:"فندق كايا", locationCity:"عمّان، الأردن", viewMap:"افتح في خرائط جوجل",
+    noteTitle:"طلب ودي",
+    noteBody:"حرصاً على خصوصية احتفالنا، يُمنع منعاً باتاً التصوير والفيديو في صالة النساء. نشكركم على تفهمكم.",
+    guestbookTitle:"دفتر الزوار", guestbookSubtitle:"اترك تهنئة للعرسين",
+    yourName:"اسمك", yourMessage:"رسالتك", send:"اختم وأرسل",
+    thanks:"شكراً لتهنئتك", wishes:"تهنئة", noWishes:"كن أول من يترك تهنئة",
+    nameRequired:"يرجى إدخال اسمك", messageRequired:"يرجى كتابة رسالة",
+    langLabel:"English", footer:"صُنع بحب ليومنا المميز"
+  }
+};
+
+let lang = "en";
+function applyLang(){
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = t.dir;
+  document.getElementById("langLabel").textContent = t.langLabel;
+  document.getElementById("doorHint").textContent = t.sealHint;
+  document.getElementById("groom").textContent = t.groom;
+  document.getElementById("bride").textContent = t.bride;
+  document.getElementById("amp").textContent = t.amp;
+  document.querySelectorAll("[data-i]").forEach(el=>{
+    const k = el.getAttribute("data-i");
+    if(t[k] !== undefined && !["groom","bride","amp"].includes(k)) el.textContent = t[k];
+  });
+  document.querySelectorAll("[data-i-ph]").forEach(el=>{
+    const k = el.getAttribute("data-i-ph");
+    el.placeholder = t[k];
+  });
+  renderCountdownLabels();
+  renderGuestbook();
+}
+
+document.getElementById("langBtn").addEventListener("click", ()=>{
+  lang = lang === "en" ? "ar" : "en";
+  applyLang();
+});
+
+/* ===== Door open + birds ===== */
+const BIRDS = [
+  {x:-360,y:-200,r:-18,d:.15,s:1},{x:340,y:-220,r:22,d:.2,s:.9},
+  {x:-300,y:-70,r:-28,d:.25,s:.8},{x:380,y:-50,r:18,d:.18,s:1},
+  {x:-220,y:90,r:12,d:.3,s:.7},{x:260,y:110,r:-12,d:.22,s:.85},
+  {x:-400,y:30,r:-22,d:.26,s:.95},{x:320,y:170,r:26,d:.32,s:.75},
+  {x:-150,y:-260,r:-8,d:.35,s:.7},{x:180,y:-280,r:10,d:.38,s:.8},
+  {x:-260,y:240,r:-15,d:.4,s:.8},{x:240,y:250,r:15,d:.42,s:.75}
+];
+function spawnBirds(){
+  const c = document.getElementById("birds");
+  c.innerHTML = "";
+  BIRDS.forEach((b,i)=>{
+    const wrap = document.createElement("div");
+    wrap.className = "bird";
+    const flap = document.createElement("div");
+    flap.className = "bird-flap";
+    flap.innerHTML = '<svg width="44" height="26" viewBox="0 0 44 26" fill="none"><path d="M3 16 C9 6 16 8 22 14 C28 8 35 6 41 16" stroke="#6B4F1E" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    wrap.appendChild(flap);
+    c.appendChild(wrap);
+    const keyframes = [
+      { transform:`translate(-50%,-50%) scale(${b.s}) rotate(${b.r}deg)`, opacity:0, offset:0 },
+      { transform:`translate(${b.x*.3 - 50}%, ${b.y*.3 - 50}%) scale(${b.s}) rotate(${b.r}deg)`, opacity:1, offset:.12 },
+      { transform:`translate(${b.x*.75 - 50}%, ${b.y*.75 - 50}%) scale(${b.s}) rotate(${b.r}deg)`, opacity:1, offset:.75 },
+      { transform:`translate(${b.x - 50}%, ${b.y - 50}%) scale(${b.s}) rotate(${b.r}deg)`, opacity:0, offset:1 }
+    ];
+    wrap.animate(keyframes, { duration:1600, delay:b.d*1000, easing:"ease-out", fill:"forwards" });
+  });
+}
+let opened = false;
+document.getElementById("doorAssembly").addEventListener("click", ()=>{
+  if(opened) return; opened = true;
+  const doors = document.getElementById("doors");
+  doors.classList.add("door-open");
+  spawnBirds();
+  const music = document.getElementById("music");
+  music.volume = 0;
+  music.play().then(()=>{
+    let v=0; const fade=setInterval(()=>{ v=Math.min(.3,v+.03); music.volume=v; if(v>=.3) clearInterval(fade); },100);
+  }).catch(()=>{});
+  setTimeout(()=>{
+    document.getElementById("door-overlay").classList.add("hide");
+    document.getElementById("app").classList.add("show");
+    initReveal();
+  }, 1650);
+});
+
+/* ===== Music toggle ===== */
+let muted = false;
+document.getElementById("musicBtn").addEventListener("click", ()=>{
+  muted = !muted;
+  const m = document.getElementById("music");
+  m.muted = muted; m.volume = muted ? 0 : .3;
+  document.getElementById("iconUnmute").style.display = muted ? "none" : "block";
+  document.getElementById("iconMute").style.display = muted ? "block" : "none";
+});
+
+/* ===== Countdown ===== */
+const TARGET = new Date("2026-11-21T19:00:00+03:00").getTime();
+function getRem(){
+  let diff = Math.max(0, TARGET - Date.now());
+  const days = Math.floor(diff/86400000); diff -= days*86400000;
+  const hours = Math.floor(diff/3600000); diff -= hours*3600000;
+  const mins = Math.floor(diff/60000); diff -= mins*60000;
+  const secs = Math.floor(diff/1000);
+  return {days,hours,mins,secs};
+}
+function renderCountdownLabels(){
+  const t = T[lang];
+  const labels = [t.days,t.hours,t.minutes,t.seconds];
+  const cd = document.getElementById("countdown");
+  if(!cd.dataset.built){
+    cd.innerHTML = "";
+    ["days","hours","mins","secs"].forEach((k,i)=>{
+      const u = document.createElement("div"); u.className="cd-unit";
+      u.innerHTML = `<div class="cd-circle" id="cd-${k}">00</div><div class="cd-label">${labels[i]}</div>`;
+      cd.appendChild(u);
+    });
+    cd.dataset.built = "1";
+  } else {
+    document.querySelectorAll("#countdown .cd-label").forEach((el,i)=> el.textContent = labels[i]);
+  }
+}
+function tick(){
+  const r = getRem();
+  document.getElementById("cd-days").textContent = String(r.days).padStart(2,"0");
+  document.getElementById("cd-hours").textContent = String(r.hours).padStart(2,"0");
+  document.getElementById("cd-mins").textContent = String(r.mins).padStart(2,"0");
+  document.getElementById("cd-secs").textContent = String(r.secs).padStart(2,"0");
+}
+setInterval(tick,1000);
+
+/* ===== Guestbook (localStorage) ===== */
+function loadComments(){
+  try { return JSON.parse(localStorage.getItem("wl-comments")||"[]"); } catch(e){ return []; }
+}
+function saveComments(arr){ localStorage.setItem("wl-comments", JSON.stringify(arr)); }
+function renderGuestbook(){
+  const t = T[lang];
+  const list = loadComments();
+  document.getElementById("gbCount").textContent = list.length ? `${list.length} ${t.wishes}` : "";
+  const wrap = document.getElementById("gbList");
+  if(!list.length){ wrap.innerHTML = `<p class="gb-empty">${t.noWishes}</p>`; return; }
+  wrap.innerHTML = list.map(c=>`<div class="gb-item"><p class="n">${escapeHtml(c.name)}</p><p class="m">${escapeHtml(c.message)}</p></div>`).join("");
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("show");
+  setTimeout(()=>el.classList.remove("show"), 2500);
+}
+document.getElementById("gbForm").addEventListener("submit", (e)=>{
+  e.preventDefault();
+  const t = T[lang];
+  const name = document.getElementById("gbName").value.trim();
+  const msg = document.getElementById("gbMsg").value.trim();
+  if(!name) return toast(t.nameRequired);
+  if(!msg) return toast(t.messageRequired);
+  const list = loadComments();
+  list.unshift({ name, message: msg, date: Date.now() });
+  saveComments(list);
+  document.getElementById("gbName").value = "";
+  document.getElementById("gbMsg").value = "";
+  renderGuestbook();
+  toast(t.thanks);
+});
+
+/* ===== Reveal on scroll ===== */
+let revealInit = false;
+function initReveal(){
+  if(revealInit) return; revealInit = true;
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting) en.target.classList.add("in"); });
+  }, { threshold:.15 });
+  document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+}
+
+/* init */
+applyLang();
+tick();
+</script>
+</body>
+</html>
